@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="kanye.png" type="image/x-icon">
+
+    <meta charset="UTF-8">
+    <title>Backrooms – Kanye Hunt</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        #ui {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 200px;
+        }
+        #playButton {
+            padding: 6px 10px;
+            margin-top: 6px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background: #ffd000;
+            color: #000;
+            font-weight: bold;
+        }
+        #info {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #222 0%, #000 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff;
+            z-index: 20;
+        }
+        select {
+            margin-top: 4px;
+            background: #111;
+            color: #fff;
+            border-radius: 4px;
+            border: 1px solid #444;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- BUILT-IN DEBUGGER
+<script>
+(function() {
+    const dbg = document.createElement("div");
+    dbg.id = "debugOverlay";
+    dbg.style.position = "fixed";
+    dbg.style.top = "0";
+    dbg.style.right = "0";
+    dbg.style.width = "320px";
+    dbg.style.maxHeight = "100vh";
+    dbg.style.overflowY = "auto";
+    dbg.style.background = "rgba(0,0,0,0.75)";
+    dbg.style.color = "#0f0";
+    dbg.style.fontFamily = "monospace";
+    dbg.style.fontSize = "12px";
+    dbg.style.padding = "8px";
+    dbg.style.zIndex = "999999";
+    dbg.style.whiteSpace = "pre-wrap";
+    dbg.style.borderLeft = "2px solid #0f0";
+    dbg.innerHTML = "DEBUGGER INITIALIZED\n";
+    document.body.appendChild(dbg);
+
+    function log(type, msg) {
+        dbg.innerHTML += `[${type}] ${msg}\n`;
+        dbg.scrollTop = dbg.scrollHeight;
+    }
+
+    console.log = (...a) => log("LOG", a.join(" "));
+    console.warn = (...a) => log("WARN", a.join(" "));
+    console.error = (...a) => log("ERROR", a.join(" "));
+
+    window.onerror = function(msg, src, line, col) {
+        log("EXCEPTION", `${msg} @ ${line}:${col}`);
+        return false;
+    };
+
+    let last = performance.now();
+    let frames = 0;
+    setInterval(() => {
+        const now = performance.now();
+        const fps = Math.round(frames * 1000 / (now - last));
+        last = now;
+        frames = 0;
+        dbg.innerHTML = `FPS: ${fps}\n` + dbg.innerHTML.replace(/FPS:.+\n/, "");
+    }, 500);
+
+    const oldRAF = window.requestAnimationFrame;
+    window.requestAnimationFrame = function(cb) {
+        frames++;
+        return oldRAF(cb);
+    };
+
+    document.addEventListener("pointerlockchange", () => {
+        log("POINTERLOCK", document.pointerLockElement ? "LOCKED" : "UNLOCKED");
+    });
+
+    window.debugAsset = function(name) {
+        log("ASSET", `Loaded: ${name}`);
+    };
+})();
+</script>
+ -->
+<div id="overlay">
+    <h1>Backrooms: Olive Delights</h1>
+    <label>Difficulty:
+        <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+        </select>
+    </label>
+    <button id="playButton">Click to play</button>
+</div>
+
+<div id="ui">
+    <div><b>Level:</b> <span id="levelText">1</span></div>
+    <div><b>Secrets:</b> <span id="secretsText">0</span></div>
+    <div><b>Difficulty:</b> <span id="difficultyText">Normal</span></div>
+
+    <br>
+    <div><b>Stamina:</b></div>
+    <div id="staminaContainer" style="width:160px;height:10px;border:1px solid #fff;background:#222;">
+        <div id="staminaBar" style="height:100%;width:100%;background:#00ff66;"></div>
+    </div>
+
+    <br>
+    <div><b>Flashlight:</b> <span id="flashlightText">OFF</span></div>
+    <div><b>Battery:</b> <span id="batteryText">100%</span></div>
+
+    <br>
+    <div><b>Enemies Nearby:</b> <span id="enemyText">0</span></div>
+</div>
+
+<canvas id="minimap" width="180" height="180"
+    style="position:fixed;top:10px;right:10px;z-index:10;border:2px solid #fff;background:rgba(0,0,0,0.6);">
+</canvas>
+
+<div id="info">
+    WASD to move, Shift to sprint, Ctrl to crouch, Space to jump, F for flashlight.
+</div>
+
+<!-- Load the game -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://unpkg.com/three@0.164.0/build/three.module.js"
+    }
+}
+</script>
+<script type="module" src="./game.js"></script>
+
+</body>
+</html>
